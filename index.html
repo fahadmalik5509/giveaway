@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        pre {
+            background: #f3f3f3;
+            padding: 15px;
+            border-radius: 8px;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Location Permission Test</h1>
+    <p>Click the button below to request your location.</p>
+
+    <button onclick="getLocation()">Get My Location</button>
+
+    <pre id="output">Waiting...</pre>
+
+    <script>
+        function getLocation() {
+            const output = document.getElementById("output");
+
+            if (!navigator.geolocation) {
+                output.textContent = "Geolocation is not supported.";
+                return;
+            }
+
+            output.textContent = "Requesting location...";
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    output.textContent =
+                        "Latitude: " + position.coords.latitude + "\n" +
+                        "Longitude: " + position.coords.longitude + "\n" +
+                        "Accuracy: " + position.coords.accuracy + " meters";
+                },
+                (error) => {
+                    output.textContent =
+                        "Error: " + error.message;
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
+            );
+        }
+    </script>
+</body>
+</html>
